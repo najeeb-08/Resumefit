@@ -30,7 +30,7 @@ test("kindOf recognises supported types", () => {
   assert.equal(RR.kindOf({ name: "CV.PDF" }), "pdf");
   assert.equal(RR.kindOf({ name: "cv.docx" }), "docx");
   assert.equal(RR.kindOf({ name: "cv.doc" }), "doc");
-  assert.equal(RR.kindOf({ name: "jobs.csv" }), "csv");
+  assert.equal(RR.kindOf({ name: "jobs.csv" }), "unknown");
   assert.equal(RR.kindOf({ name: "cv.txt" }), "text");
   assert.equal(RR.kindOf({ name: "cv.exe" }), "unknown");
 });
@@ -53,6 +53,7 @@ test("rejects a broken .docx, an old .doc and unsupported files with clear messa
   await assert.rejects(RR.readFileText(file("bad.docx", Buffer.from("not a zip at all, just text"))), /valid \.docx/);
   await assert.rejects(RR.readFileText(file("old.doc", Buffer.from("x"))), /old \.doc/);
   await assert.rejects(RR.readFileText(file("a.exe", Buffer.from("x"))), /not supported/);
+  await assert.rejects(RR.readFileText(file("list.csv", Buffer.from("a,b"))), /not supported/);
 });
 
 test("reads .txt and rejects empty files and files over 10 MB", async () => {

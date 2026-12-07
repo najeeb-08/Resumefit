@@ -1,9 +1,9 @@
 /*
- * ResumeFit file reader
+ * Your Resume file reader
  * Turns an uploaded file into plain text, fully in the browser:
  *   .pdf   -> pdf.js (loaded from cdnjs on first use)
  *   .docx  -> built-in unzip (DecompressionStream) + XML text extraction
- *   .txt / .md / .csv -> read as text
+ *   .txt / .md -> read as text
  * Works in the browser (window.ResumeReader) and in Node (module.exports) for tests.
  */
 (function (root) {
@@ -21,7 +21,6 @@
     if (/\.pdf$/.test(n) || t === "application/pdf") return "pdf";
     if (/\.docx$/.test(n)) return "docx";
     if (/\.doc$/.test(n)) return "doc";
-    if (/\.(csv|tsv)$/.test(n)) return "csv";
     if (/\.(txt|md|text)$/.test(n) || t.indexOf("text/") === 0) return "text";
     return "unknown";
   }
@@ -166,7 +165,7 @@
     let text = "";
     if (kind === "pdf") text = await pdfToText(await file.arrayBuffer(), opts && opts.pdfjs);
     else if (kind === "docx") text = await docxToText(await file.arrayBuffer());
-    else if (kind === "text" || kind === "csv") text = await file.text();
+    else if (kind === "text") text = await file.text();
     else if (kind === "doc") throw new Error(name + " is an old .doc file. Save it as .docx or PDF, or paste the text.");
     else throw new Error(name + " is not supported. Use PDF, DOCX or TXT.");
     text = normalize(text);

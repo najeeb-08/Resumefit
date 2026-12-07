@@ -1,7 +1,7 @@
 {
-  "name": "resumefit",
+  "name": "your-resume",
   "version": "2.1.0",
-  "description": "Resume to job matcher with ATS score, skill gap planner and CSV ranking. Runs in the browser.",
+  "description": "CV to job matcher with ATS score, skill gap planner and CV ranking. Runs in the browser.",
   "private": true,
   "license": "MIT",
   "scripts": {
